@@ -1,0 +1,308 @@
+<!--Sophia Roma Evangelista / 3C/ 13/08/2025--> 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guia do Vestibular</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Navbar */
+    .navbar {
+      background-color: #e6f0fa;
+      padding: 10px 20px;
+    }
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: #2c3e50;
+      font-weight: bold;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 50px 20px;
+      background-color: #f0f8ff;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #2c3e50;
+    }
+    .hero p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+    }
+    .image-grid {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .image-grid img.thumb {
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    /* Botões laterais */
+    .botoes-laterais {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: absolute;
+      right: 20px;
+      top: 100px;
+    }
+    .botoes-laterais button {
+      background-color: #a3c9f1;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #2c3e50;
+      font-weight: bold;
+      font-size: 0.9em;
+    }
+    .botoes-laterais button:hover {
+      background-color: #82b0e0;
+    }
+
+    /* Seções */
+    .section {
+      padding: 50px 20px;
+      background-color: #f8f9fa;
+      color: #2c3e50;
+    }
+    .section.light {
+      background-color: #ffffff;
+    }
+    .section h2 {
+      margin-bottom: 20px;
+    }
+    .section ul {
+      list-style: disc;
+      padding-left: 20px;
+    }
+
+    /* Quote */
+    .quote {
+      font-style: italic;
+      text-align: center;
+      margin: 40px 20px;
+      font-size: 1.3em;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #e6f0fa;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #2c3e50;
+    }
+
+    /* Formulário minimalista */
+    #contato {
+      text-align: center;
+    }
+    #contato h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    #contato form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    #contato input, #contato textarea {
+      padding: 12px;
+      border: 2px solid #a3c9f1;
+      border-radius: 12px;
+      font-size: 1em;
+      width: 100%;
+      transition: 0.3s;
+    }
+    #contato input:focus, #contato textarea:focus {
+      outline: none;
+      border-color: #82b0e0;
+    }
+    #contato button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background-color: #a3c9f1;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 1em;
+    }
+    #contato button:hover {
+      background-color: #82b0e0;
+    }
+
+    /* Alto contraste invertido */
+    .alto-contraste {
+      filter: invert(1) hue-rotate(180deg);
+    }
+    .alto-contraste img {
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* Dica do dia minimalista */
+    #dica {
+      text-align: center;
+      margin: 30px 20px;
+      font-size: 1.2em;
+      font-style: italic;
+      color: #2c3e50;
+    }
+    #dica button {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: none;
+      background-color: #a3c9f1;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+    #dica button:hover {
+      background-color: #82b0e0;
+    }
+  </style>
+  <script>
+    let tamanhoFonte = 16;
+    function aumentarFonte() { tamanhoFonte += 2; document.body.style.fontSize = tamanhoFonte + "px"; }
+    function diminuirFonte() { tamanhoFonte -= 2; document.body.style.fontSize = tamanhoFonte + "px"; }
+    function ampliarImagens() { document.querySelectorAll('img.thumb').forEach(img => img.style.transform = "scale(1.5)"); }
+    function desampliarImagens() { document.querySelectorAll('img.thumb').forEach(img => img.style.transform = "scale(1)"); }
+    function ativarAltoContraste() { document.body.classList.add("alto-contraste"); }
+    function desativarAltoContraste() { document.body.classList.remove("alto-contraste"); }
+
+    /* Dica do dia */
+    const dicas = [
+      "Faça pausas regulares, seu cérebro agradece! 🧠",
+      "Revisar antes de dormir ajuda a memorizar melhor. 😴",
+      "Não pule exercícios de prática, eles fixam o conteúdo! ✏️",
+      "Explique o que aprendeu para alguém, ensinar ajuda a fixar! 🗣️",
+      "Organize seu material por cores, fica mais fácil de revisar! 🎨"
+    ];
+
+    function novaDica() { 
+      const indice = Math.floor(Math.random() * dicas.length); 
+      document.getElementById('texto-dica').textContent = dicas[indice]; 
+    }
+
+    window.onload = novaDica; // Mostra uma dica ao carregar a página
+  </script>
+</head>
+<body>
+  <div class="navbar">
+    <ul>
+      <li><a href="#como-estudar">Como Estudar</a></li>
+      <li><a href="#materias">Matérias Mais Cobradas</a></li>
+      <li><a href="#ferramentas">Ferramentas Úteis</a></li>
+      <li><a href="#faq">Dúvidas Frequentes</a></li>
+    </ul>
+  </div>  
+
+  <div class="hero">
+    <h1>Guia do Vestibular</h1>
+    <p>O vestibular não é só uma prova — é a porta para tudo o que você sonha ser.</p>
+
+    <div class="image-grid">
+      <img src="imagem1.jpg" alt="Estudante concentrada" class="thumb">
+      <img src="imagem2.jpg" alt="Livros e café" class="thumb">
+      <img src="imagem3.jpg" alt="Caderno com anotações" class="thumb">
+    </div>
+
+    <div class="botoes-laterais">
+      <button onclick="aumentarFonte()">A+</button>
+      <button onclick="diminuirFonte()">A-</button>
+      <button onclick="ampliarImagens()">🔍+</button>
+      <button onclick="desampliarImagens()">🔍-</button>
+      <button onclick="ativarAltoContraste()">⚡</button>
+      <button onclick="desativarAltoContraste()">🔆</button>
+    </div>
+  </div>  
+
+  <div class="section light" id="como-estudar">
+    <h2>Como Estudar</h2>
+    <ul>
+      <li>Monte um cronograma realista e equilibrado.</li>
+      <li>Faça revisões semanais e use mapas mentais.</li>
+      <li>Resolva provas antigas e simule o ambiente da prova.</li>
+      <li>Intercale conteúdos teóricos e práticos.</li>
+    </ul>
+  </div>  
+
+  <div class="section" id="materias">
+    <h2>Matérias Mais Cobradas</h2>
+    <ul>
+      <li>Português (interpretação de texto, gramática e literatura)</li>
+      <li>Matemática (funções, geometria, análise combinatória)</li>
+      <li>Redação (temas sociais e argumentação)</li>
+      <li>História e Geografia (Brasil e atualidades)</li>
+      <li>Química, Física e Biologia (conceitos básicos e experimentos)</li>
+    </ul>
+  </div>  
+
+  <div class="section light" id="ferramentas">
+    <h2>Ferramentas Úteis</h2>
+    <ul>
+      <li>Plataformas como Descomplica, Stoodi, Khan Academy</li>
+      <li>Aplicativos de flashcards (Anki, Quizlet)</li>
+      <li>Sites com provas anteriores (Fuvest, Enem, Unicamp)</li>
+      <li>Comunidades de estudo online e grupos de WhatsApp</li>
+    </ul>
+  </div>  
+
+  <div class="section" id="faq">
+    <h2>Dúvidas Frequentes</h2>
+    <ul>
+      <li>Como saber qual curso escolher?</li>
+      <li>Como lidar com a ansiedade antes da prova?</li>
+      <li>Quantas horas por dia devo estudar?</li>
+      <li>O que levar no dia do vestibular?</li>
+    </ul>
+  </div>  
+
+  <div class="quote">
+    "Estudar é plantar hoje o que você quer colher amanhã."
+  </div>  
+
+  <!-- Dica do dia minimalista -->
+  <div class="section light" id="dica">
+    <h2>💡 Dica do Dia</h2>
+    <p id="texto-dica">Carregando dica...</p>
+    <button onclick="novaDica()">🎲 Nova Dica</button>
+  </div>
+
+  <div class="section light" id="contato">
+    <h2>💌 Me Contate!</h2>
+    <form>
+      <input type="text" id="nome" name="nome" placeholder="👤 Seu nome" required>
+      <input type="email" id="email" name="email" placeholder="📧 seuemail@exemplo.com" required>
+      <textarea id="mensagem" name="mensagem" rows="4" placeholder="✏️ Escreva sua mensagem aqui..." required></textarea>
+      <button type="submit">📩 Enviar</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    &copy; 2025 Guia do Vestibular. Desenvolvido com carinho para quem sonha alto.
+  </div>
+</body>
+</html>

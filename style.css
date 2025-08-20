@@ -1,0 +1,110 @@
+
+  .navbar {
+    background-color: #e6f0fa;
+    padding: 10px 20px;
+  }
+  .navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+  }
+  .navbar ul li a {
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 50px 20px;
+    background-color: #f0f8ff;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #2c3e50;
+  }
+  .hero p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+  }
+
+  /* Grid de imagens */
+  .image-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .image-grid img.thumb {
+    width: 200px;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s;
+  }
+
+  /* Botões laterais */
+  .botoes-laterais {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: absolute;
+    right: 20px;
+    top: 100px;
+  }
+  .botoes-laterais button {
+    background-color: #a3c9f1;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: #2c3e50;
+    font-weight: bold;
+  }
+  .botoes-laterais button:hover {
+    background-color: #82b0e0;
+  }
+
+  /* Botão escurecer com letras brancas */
+  .botoes-laterais button:nth-child(5) {
+    color: #ffffff;
+  }
+
+  /* Seções */
+  .section {
+    padding: 50px 20px;
+    background-color: #f8f9fa;
+  }
+  .section.light {
+    background-color: #ffffff;
+  }
+  .section h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+  }
+  .section ul {
+    list-style: disc;
+    padding-left: 20px;
+  }
+
+  /* Quote */
+  .quote {
+    font-style: italic;
+    text-align: center;
+    margin: 40px 20px;
+    font-size: 1.3em;
+  }
+
+  /* Footer */
+  .footer {
+    background-color: #e6f0fa;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9em;
+    color: #2c3e50;
+  }
